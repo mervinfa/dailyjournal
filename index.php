@@ -8,7 +8,7 @@ include "koneksi.php";
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>UTS PBW 15679</title>
-    <link rel="icon" href="assets/mervinatkly.webp">
+    <link rel="icon" href="img/mervinatkly.webp">
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
       rel="stylesheet"
@@ -32,9 +32,6 @@ include "koneksi.php";
     </style>
   </head>
 
-  <!-- LINK VIDEO : https://drive.google.com/drive/folders/11e1d2bDu2_1zVRigXDDPI9TH2UrHlGiD?usp=sharing -->
-
-
   <body>
     <!-- Header -->
     <header class="sticky-top">
@@ -42,37 +39,41 @@ include "koneksi.php";
         <div class="container-fluid">
           <a class="navbar-brand fw-bold" href="#">Mervin Pages</a>
 
-          <!-- Tombol mode -->
-          <div class="d-flex align-items-center ms-auto me-2">
-            <button id="darkBtn" class="btn btn-sm bg-info-subtle rounded-3 me-2">
-              <i class="bi bi-moon"></i>
-            </button>
-            <button id="lightBtn" class="btn btn-sm bg-danger-subtle rounded-3">
-              <i class="bi bi-brightness-low-fill"></i>
-            </button>
-          </div>
-
           <!-- Toggler -->
           <button
-            class="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarNav"
-            aria-controls="navbarNav"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
           >
-            <span class="navbar-toggler-icon"></span>
-          </button>
-
-          <!-- Menu -->
-          <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto text-center">
-              <li class="nav-item"><a class="nav-link active" href="#hero"><b>Home</b></a></li>
-              <li class="nav-item"><a class="nav-link" href="#schedule">Schedule</a></li>
-              <li class="nav-item"><a class="nav-link" href="#profile">Profile</a></li>
-              <li class="nav-item"><a class="nav-link" href="login.php">LOGIN</a></li>
-            </ul>
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        
+        <!-- Menu -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto text-center">
+            <li>
+              <!-- Tombol mode -->
+              <div class="m-1">
+                <button id="darkBtn" class="btn btn-sm bg-info rounded-3 ">
+                  <i class="bi bi-moon"></i>
+                </button>
+                <button id="lightBtn" class="btn btn-sm bg-danger rounded-3">
+                  <i class="bi bi-brightness-low-fill"></i>
+                </button>
+              </div>
+            </li>
+            <li class="nav-item"><a class="nav-link active" href="#hero"><b>Home</b></a></li>
+            <li class="nav-item"><a class="nav-link" href="#article">Article</a></li>
+            <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+            <li class="nav-item"><a class="nav-link" href="#schedule">Schedule</a></li>
+            <li class="nav-item"><a class="nav-link" href="#profile">Profile</a></li>
+            <li class="nav-item"><a class="nav-link" href="login.php">LOGIN</a></li>
+          </ul>
           </div>
         </div>
       </nav>
@@ -82,7 +83,7 @@ include "koneksi.php";
     <section id="hero" class="text-center p-5 bg-danger text-white">
       <div class="container">
         <div class="d-sm-flex flex-sm-row-reverse align-items-center">
-          <img src="assets/kanyewest.webp" class="img-fluid mb-3 mb-sm-0" width="300" />
+          <img src="img/kanye.webp" class="img-fluid mb-3 mb-sm-0" width="300" />
           <div>
             <h1 class="fw-bold display-4">Welcome to Mervin Web!</h1>
             <h4 class="lead display-6">
@@ -102,67 +103,61 @@ include "koneksi.php";
 
     <!-- Article -->
    <!-- article begin -->
-<section id="article" class="text-center p-5">
-  <div class="container">
-    <h1 class="fw-bold display-4 pb-3">article</h1>
-    <div class="row row-cols-1 row-cols-md-3 g-4 justify-content-center">
-      <?php
-      $sql = "SELECT * FROM article ORDER BY tanggal DESC";
-      $hasil = $conn->query($sql); 
-
-      while($row = $hasil->fetch_assoc()){
-      ?>
-        <div class="col">
-          <div class="card h-100">
-            <img src="img/<?= $row["gambar"]?>" class="card-img-top" alt="..." />
-            <div class="card-body">
-              <h5 class="card-title"><?= $row["judul"]?></h5>
-              <p class="card-text">
-                <?= $row["isi"]?>
-              </p>
-            </div>
-            <div class="card-footer">
-              <small class="text-body-secondary">
-                <?= $row["tanggal"]?>
-              </small>
-            </div>
-          </div>
-        </div>
+  <section id="article" class="text-center p-5">
+    <div class="container">
+      <h1 class="fw-bold display-4 pb-3">article</h1>
+      <div class="row row-cols-1 row-cols-md-3 g-4 justify-content-center">
         <?php
-      }
-      ?> 
-    </div>
-  </div>
-</section>
-<!-- article end -->
-    <!-- Carousel -->
-   <div id="carouselExample" class="carousel slide">
-        <div class="carousel-inner">
-          <div class="carousel-item active">
-            <img src="assets/lh.webp" class="d-block w-100" alt="...">
+        $sql = "SELECT * FROM article ORDER BY tanggal DESC";
+        $hasil = $conn->query($sql); 
+
+        while($row = $hasil->fetch_assoc()){
+        ?>
+          <div class="col">
+            <div class="card h-100">
+              <img src="img/<?= $row["gambar"]?>" class="card-img-top" alt="..." style="height: 250px; object-fit: cover; display: block;" />
+              <div class="card-body">
+                <h5 class="card-title"><?= $row["judul"]?></h5>
+                <p class="card-text">
+                  <?= $row["isi"]?>
+                </p>
+              </div>
+              <div class="card-footer">
+                <small class="text-body-secondary">
+                  <?= $row["tanggal"]?>
+                </small>
+              </div>
+            </div>
           </div>
-          <div class="carousel-item">
-            <img src="assets/kanyewest.webp" class="d-block w-100" alt="...">
-          </div>
-          <div class="carousel-item">
-            <img src="assets/ryangosling.webp" class="d-block w-100" alt="...">
-          </div>
-          <div class="carousel-item">
-            <img src="assets/lh.webp" class="d-block w-100" alt="...">
-          </div>
-          <div class="carousel-item">
-            <img src="assets/kanyewest.webp" class="d-block w-100" alt="...">
-          </div>
-        </div>
-        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
-          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Previous</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
-          <span class="carousel-control-next-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Next</span>
-        </button>
+          <?php
+        }
+        ?> 
       </div>
+    </div>
+  </section>
+<!-- article end -->
+
+<section id="gallery" class="text-center p-5">
+    <div class="container">
+        <h1 class="fw-bold display-4 pb-3">Gallery</h1>
+        <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4 justify-content-start">
+            <?php
+            $sql = "SELECT * FROM gallery ORDER BY tanggal DESC"; 
+            $hasil = $conn->query($sql); 
+
+            while($row = $hasil->fetch_assoc()){
+            ?>
+                <div class="col">
+                    <div class="card h-100 shadow-sm">
+                        <img src="img/<?= $row["gambar"]?>" class="card-img-top" alt="Gallery Image" style="height: 250px; object-fit: cover; display: block;" />
+                    </div>
+                </div>
+            <?php
+            }
+            ?> 
+        </div>
+    </div>
+</section>
 
     <!-- Schedule -->
     <section id="schedule" class="container py-5 text-center">
@@ -268,7 +263,7 @@ include "koneksi.php";
             <!-- Minggu -->
             <div class="col-md-3 col-sm-6">
               <div class="border border-dark rounded-3 overflow-hidden shadow-sm">
-                <div class="bg-dark text-white py-2 fw-semibold">Minggu</div>
+                <div class="bg-dark text-white py-1 fw-semibold">Minggu</div>
                 <div class="p-3">
                   Tidak ada Jadwal
                 <br><br><br>
@@ -294,7 +289,7 @@ include "koneksi.php";
               <div class="row align-items-center">
                 <!-- Foto -->
                 <div class="col-md-3 text-center mb-3 mb-md-0">
-                  <img src="img/kanyewest.webp" 
+                  <img src="img/mervin.webp" 
                       alt="Foto Mahasiswa" 
                       class="rounded-circle border border-3 border-primary img-fluid" 
                       style="width: 150px; height: 150px; object-fit: cover;">
@@ -337,11 +332,17 @@ include "koneksi.php";
     </section>
 
     <!-- Footer -->
-    <footer class="text-center p-5">
+    <footer class="text-center p-3 bg-danger">
       <div class="text-decoration-none">
-        <a href="https://www.instagram.com/mvtkly/"> <i class="bi bi-instagram"></i></a>
-        <a href="https://x.com/employeestress"><i class="bi bi-twitter-x"></i></a>
-        <a href="https://www.youtube.com/@mervinfauzhanatkly7955"><i class="bi bi-youtube"></i></a>
+        <a href="https://www.instagram.com/mrvn_fzhn"
+        ><i class="bi bi-instagram h2 p-2 text-dark"></i
+        ></a>
+        <a href="https://twitter.com/employeestress"
+        ><i class="bi bi-twitter h2 p-2 text-dark"></i
+        ></a>
+        <a href="https://www.youtube.com/@mervinfauzhanatkly7955"
+        ><i class="bi bi-youtube h2 p-2 text-dark"></i
+        ></a>
       </div>
       <div>
         Mervin Fauzhan Atkly &copy;2025

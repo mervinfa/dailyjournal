@@ -83,4 +83,41 @@ function tampilwaktu(){
 
 tampilwaktu();
 
+// ... (Kode Dark Mode & Jam biarkan tetap ada di atas) ...
 
+// === 3. LOGIKA NAVBAR ACTIVE === 
+// Ambil semua section
+const sections = document.querySelectorAll("section");
+// Ambil semua link navbar yang arahnya ke dalam halaman (punya #)
+const navLinks = document.querySelectorAll(".navbar-nav .nav-link[href^='#']");
+
+window.addEventListener("scroll", () => {
+  let current = "";
+
+  sections.forEach((section) => {
+    const sectionTop = section.offsetTop;
+    const sectionHeight = section.clientHeight;
+    
+    // - 60 adalah offset untuk navbar sticky
+    if (window.scrollY >= sectionTop - 60) {
+      current = section.getAttribute("id");
+    }
+  });
+
+  // FIX: Jika user scroll sampai MENTOK paling bawah, paksa aktifkan menu terakhir
+  // (Berguna jika halaman Profile/Schedule ada di paling bawah dan pendek)
+  if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 2) {
+      // Ambil ID dari section terakhir di halaman HTML
+      if (sections.length > 0) {
+          current = sections[sections.length - 1].getAttribute("id");
+      }
+  }
+
+  navLinks.forEach((link) => {
+    link.classList.remove("active");
+    // Cek apakah href link cocok dengan id section saat ini
+    if (link.getAttribute("href") === "#" + current) {
+      link.classList.add("active");
+    }
+  });
+});
